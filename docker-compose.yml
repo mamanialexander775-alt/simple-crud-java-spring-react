@@ -1,0 +1,13 @@
+services:
+  backend:
+    build: ./simple-crud-api
+    ports:
+      - "8081:8080"
+    restart: always
+  frontend:
+    build: ./simple-crud-frontend
+    ports:
+      - "3001:80"
+    depends_on:
+      - backend
+    restart: always
